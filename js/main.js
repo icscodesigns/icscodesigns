@@ -97,7 +97,7 @@
 
   // Las apps publicadas van siempre primero; dentro de cada grupo se respeta el orden de la hoja.
   var visibles = P.filter(function (p) { return p.estado !== 'oculta'; })
-    .sort(function (a, b) { return (a.estado === 'desarrollo') - (b.estado === 'desarrollo'); });
+    .sort(function (a, b) { return (a.estado === 'desarrollo') - (b.estado === 'desarrollo') || (a.orden || 0) - (b.orden || 0); });
   document.getElementById('proyectos').innerHTML = visibles.map(card).join('');
   // Las descargas desde GitHub abren antes la guía de instalación.
   document.getElementById('proyectos').addEventListener('click', function (e) {
@@ -113,6 +113,28 @@
   if (SITE.subtitulo) { sub.textContent = SITE.subtitulo; sub.hidden = false; }
   if (SITE.pie) document.getElementById('pie').textContent = SITE.pie;
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Todos los paneles con las mismas medidas: cada bloque toma la altura del más alto.
+  var BLOQUES = ['.face-top', 'h2', '.meta', '.face > p:last-child', '.face', '.feats'];
+  function igualar() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card:not(.is-featured)'));
+    BLOQUES.forEach(function (sel) {
+      var els = cards.map(function (c) { return c.querySelector(sel); }).filter(Boolean);
+      els.forEach(function (el) { el.style.minHeight = ''; });
+      var alto = Math.max.apply(null, els.map(function (el) { return el.offsetHeight; }).concat(0));
+      els.forEach(function (el) { el.style.minHeight = alto + 'px'; });
+    });
+  }
+  var pendiente = 0;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(pendiente);
+    pendiente = requestAnimationFrame(igualar);
+  });
+  igualar();
+  if (document.fonts) {
+    document.fonts.ready.then(igualar);
+    document.fonts.addEventListener('loadingdone', igualar);
+  }
 
   // Las animaciones de entrada empiezan una sola vez, con la tipografía ya cargada.
   var root = document.documentElement;

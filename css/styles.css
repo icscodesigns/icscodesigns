@@ -36,7 +36,8 @@ h1 { margin: 0; font: 800 clamp(2.6rem, 8vw, 6rem)/.95 var(--font-d); letter-spa
 /* Un único texto (sin ";" en la hoja) se muestra como párrafo a todo el ancho */
 .feats li:only-child { grid-column: 1 / -1; font-weight: 400; line-height: 1.55; }
 .feats li:only-child .ico { display: none; }
-.btn { margin: 18px clamp(20px, 3vw, 30px) clamp(20px, 3vw, 30px); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.02rem; text-decoration: none; }
+.feats li:only-child span { white-space: pre-line; }
+.btn { margin: 18px clamp(20px, 3vw, 30px) clamp(20px, 3vw, 30px); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px; border: 1.5px solid transparent; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.02rem; text-decoration: none; }
 
 footer { max-width: 1200px; margin: 0 auto; padding: 40px max(16px, 4vw) 48px; color: var(--mute); font-size: .9rem; }
 @media (max-width: 380px) { .feats { grid-template-columns: 1fr; } }
@@ -74,7 +75,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 40px max(16px, 4vw) 48px; c
 .card.is-featured { grid-column: 1 / -1; }
 .card.is-featured .face { min-height: 280px; }
 @media (min-width: 900px) { .card.is-featured .feats { grid-template-columns: repeat(3, 1fr); } }
-.btn.is-soon { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--accent); border: 1.5px dashed transparent; cursor: default; }
+.btn.is-soon { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--accent); cursor: default; }
 .btn.is-locked { background: transparent; color: var(--mute); box-shadow: inset 0 0 0 1.5px var(--line); cursor: not-allowed; }
 .brand img { transform: translateZ(0); }
 

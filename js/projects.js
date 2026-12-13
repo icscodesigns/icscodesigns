@@ -8,8 +8,44 @@ window.SITE = {
 
 window.PROJECTS = [
   {
-    "id": "skippify",
+    "id": "salbus",
     "orden": 1.0,
+    "titulo": "SALBUS",
+    "descripcion": "Los autobuses urbanos de Salamanca en tiempo real: cuándo llega el próximo, por dónde va y si es puntual.",
+    "estado": "publicada",
+    "plataforma": "Android",
+    "version": "",
+    "etiqueta": "",
+    "caracteristicas": "Tu bus de Salamanca, antes de que llegue. Guarda tus paradas y mira de un vistazo cuánto falta para cada autobús, sigue uno hasta tu parada, recibe un aviso cuando esté llegando y evita los cortes de tráfico sin sorpresas.",
+    "boton": "activo",
+    "enlace": "https://github.com/icscodesigns/SALBUS/releases/latest",
+    "origen": "github",
+    "textoBoton": "Descargar APK",
+    "destacada": false,
+    "color": "#1352de",
+    "icono": "assets/apps/salbus.png"
+  },
+  {
+    "id": "fitavi",
+    "orden": 2.0,
+    "titulo": "Fitavi",
+    "descripcion": "El gimnasio con tu grupo de amigos: rutinas, rachas de asistencia, récords y un ranking por puntos.",
+    "estado": "desarrollo",
+    "plataforma": "Web",
+    "version": "",
+    "etiqueta": "",
+    "caracteristicas": "FITAVI es tu gimnasio, tus rachas y tus récords, todo en un mismo sitio. Entrena en grupo y sube de nivel.\n\nRegistra cada entreno en segundos, mira tu progreso con gráficas claras y compite con tus amigos en el ranking de temporada. Cada asistencia suma, cada récord cuenta y tu racha no se rompe sin que lo sepas.\n\nPrivada, para tu grupo y sin anuncios.",
+    "boton": "proximamente",
+    "enlace": "https://gymbros-three.vercel.app/",
+    "origen": "otro",
+    "textoBoton": "Próximamente",
+    "destacada": false,
+    "color": "#2cbe82",
+    "icono": "assets/apps/gymbros.png"
+  },
+  {
+    "id": "skippify",
+    "orden": 3.0,
     "titulo": "Skippify",
     "descripcion": "Tu escucha en Spotify, medida y bajo control: registra qué escuchas y qué saltas, y compite con tus amigos.",
     "estado": "desarrollo",
@@ -26,26 +62,8 @@ window.PROJECTS = [
     "icono": "assets/apps/skippify.png"
   },
   {
-    "id": "fitavi",
-    "orden": 2.0,
-    "titulo": "Fitavi",
-    "descripcion": "El gimnasio con tu grupo de amigos: rutinas, rachas de asistencia, récords y un ranking por puntos.",
-    "estado": "desarrollo",
-    "plataforma": "Web",
-    "version": "",
-    "etiqueta": "",
-    "caracteristicas": "Entrena en grupo, sube de nivel. Tu gimnasio, tus rachas y tus récords, todo en un mismo sitio. Registra cada entreno en segundos, mira tu progreso con gráficas claras y compite con tus amigos en el ranking de temporada. Cada asistencia suma, cada récord cuenta y tu racha no se rompe sin que lo sepas. Privada, para tu grupo, sin anuncios.",
-    "boton": "proximamente",
-    "enlace": "https://gymbros-three.vercel.app/",
-    "origen": "otro",
-    "textoBoton": "Próximamente",
-    "destacada": false,
-    "color": "#2cbe82",
-    "icono": "assets/apps/gymbros.png"
-  },
-  {
     "id": "smartcount",
-    "orden": 3.0,
+    "orden": 4.0,
     "titulo": "SmartCount",
     "descripcion": "Tricount sin abrir Tricount: gestiona tus gastos compartidos y convierte tus Bizum en movimientos con un toque.",
     "estado": "desarrollo",
@@ -60,23 +78,5 @@ window.PROJECTS = [
     "destacada": false,
     "color": "#5b7cff",
     "icono": "assets/apps/smartcount.svg"
-  },
-  {
-    "id": "salbus",
-    "orden": 4.0,
-    "titulo": "SALBUS",
-    "descripcion": "Los autobuses urbanos de Salamanca en tiempo real: cuándo llega el próximo, por dónde va y si es puntual.",
-    "estado": "publicada",
-    "plataforma": "Android",
-    "version": "",
-    "etiqueta": "",
-    "caracteristicas": "Tu bus de Salamanca, antes de que llegue. Guarda tus paradas y mira de un vistazo cuánto falta para cada autobús, sigue uno hasta tu parada, recibe un aviso cuando esté llegando y evita los cortes de tráfico sin sorpresas.",
-    "boton": "activo",
-    "enlace": "https://github.com/icscodesigns/SALBUS/releases/latest",
-    "origen": "github",
-    "textoBoton": "Descargar APK",
-    "destacada": false,
-    "color": "#1352de",
-    "icono": "assets/apps/salbus.png"
   }
 ];
