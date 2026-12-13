@@ -49,7 +49,7 @@
       '<article class="card' + (p.destacada ? ' is-featured' : '') + '" id="' + esc(p.id) + '" style="--accent:' + accent + ';--on-accent:' + ink + ';--i:' + i + '">' +
         '<div class="face">' +
           '<div class="face-top">' +
-            '<img class="app-icon" src="' + esc(p.icono || 'assets/logo.png') + '" alt="" width="48" height="48" decoding="async">' +
+            '<img class="app-icon" src="' + esc(p.icono || 'assets/logo.png') + '" alt="" width="72" height="72" decoding="async">' +
             '<div class="names"><h3>' + esc(p.titulo) + '</h3><span class="meta">' + esc(meta) + '</span></div>' +
           '</div>' +
           '<p class="desc">' + esc(p.descripcion) + '</p>' +
@@ -68,10 +68,13 @@
     .sort(function (a, b) { return (a.estado === 'desarrollo') - (b.estado === 'desarrollo') || (a.orden || 0) - (b.orden || 0); });
   // Un espacio para las disponibles y otro para las que siguen en desarrollo; el vacío no se muestra.
   var numero = 0;
+  // Con cuatro apps o menos, en pantallas anchas las dos secciones comparten fila.
+  document.getElementById('proyectos').classList.toggle('fila', visibles.length <= 4);
   [['disponibles', false], ['en-desarrollo', true]].forEach(function (grupo) {
     var apps = visibles.filter(function (p) { return (p.estado === 'desarrollo') === grupo[1]; });
     var bloque = document.getElementById(grupo[0]);
     bloque.hidden = !apps.length;
+    bloque.style.setProperty('--n', apps.length);
     bloque.querySelector('.cuantas').textContent = apps.length;
     bloque.querySelector('.grid').innerHTML = apps.map(function (p) { return card(p, numero++); }).join('');
   });
