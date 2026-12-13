@@ -87,7 +87,7 @@
               '<span class="tag' + (dev ? ' is-dev' : '') + '">' + (dev ? 'En desarrollo' : 'Publicada') + '</span>' +
             '</div>' +
           '</div>' +
-          '<h2>' + esc(p.titulo) + '</h2>' +
+          '<h3>' + esc(p.titulo) + '</h3>' +
           (chips ? '<p class="meta">' + chips + '</p>' : '') +
           '<p>' + esc(p.descripcion) + '</p>' +
         '</div>' +
@@ -98,7 +98,14 @@
   // Las apps publicadas van siempre primero; dentro de cada grupo se respeta el orden de la hoja.
   var visibles = P.filter(function (p) { return p.estado !== 'oculta'; })
     .sort(function (a, b) { return (a.estado === 'desarrollo') - (b.estado === 'desarrollo') || (a.orden || 0) - (b.orden || 0); });
-  document.getElementById('proyectos').innerHTML = visibles.map(card).join('');
+  // Un espacio para las disponibles y otro para las que siguen en desarrollo; el vacío no se muestra.
+  var numero = 0;
+  [['disponibles', false], ['en-desarrollo', true]].forEach(function (grupo) {
+    var apps = visibles.filter(function (p) { return (p.estado === 'desarrollo') === grupo[1]; });
+    var bloque = document.getElementById(grupo[0]);
+    bloque.hidden = !apps.length;
+    bloque.querySelector('.grid').innerHTML = apps.map(function (p) { return card(p, numero++); }).join('');
+  });
   // Las descargas desde GitHub abren antes la guía de instalación.
   document.getElementById('proyectos').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-guide]');
@@ -115,7 +122,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Todos los paneles con las mismas medidas: cada bloque toma la altura del más alto.
-  var BLOQUES = ['.face-top', 'h2', '.meta', '.face > p:last-child', '.face', '.feats'];
+  var BLOQUES = ['.face-top', 'h3', '.meta', '.face > p:last-child', '.face', '.feats'];
   function igualar() {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.card:not(.is-featured)'));
     BLOQUES.forEach(function (sel) {

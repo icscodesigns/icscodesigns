@@ -22,7 +22,16 @@
       <h1>Apps a medida</h1>
       <p class="lede" id="subtitulo" hidden></p>
     </header>
-    <section id="proyectos" class="grid" aria-label="Proyectos"></section>
+    <div id="proyectos">
+      <section class="bloque" id="disponibles" aria-labelledby="t-disponibles" hidden>
+        <h2 class="bloque-titulo" id="t-disponibles">Disponibles</h2>
+        <div class="grid"></div>
+      </section>
+      <section class="bloque" id="en-desarrollo" aria-labelledby="t-desarrollo" hidden>
+        <h2 class="bloque-titulo" id="t-desarrollo">En desarrollo</h2>
+        <div class="grid"></div>
+      </section>
+    </div>
   </main>
   <footer><p>© <span id="year"></span> <span id="pie">icscodesigns</span></p></footer>
   <script src="js/projects.js?v=__V__"></script>
